@@ -25,12 +25,11 @@ export function MiraculorsPage() {
             style={{ '--hero': hero.color } as React.CSSProperties}
           >
             <div className="portrait">
-              <span>
-                {hero.codename
-                  .split(' ')
-                  .map((w) => w[0])
-                  .join('')}
-              </span>
+              <img
+                src={hero.artwork.portrait}
+                alt={hero.codename}
+                style={{ height: '100%', maxHeight: 180 }}
+              />
             </div>
             <p>{hero.name}</p>
             <h2>{hero.codename}</h2>

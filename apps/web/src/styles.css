@@ -42,6 +42,17 @@ button {
   position: relative;
   overflow: hidden;
 }
+.launch-background,
+.lobby-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
 .shade {
   position: absolute;
   inset: 0;
@@ -266,25 +277,10 @@ button {
 .lobby {
   background: #281c68;
 }
-.lobby-background {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  pointer-events: none;
-  user-select: none;
-}
 .lobby-wash {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 60% 50%,
-    transparent 0 25%,
-    #4f165477 70%,
-    #161229dd 100%
-  );
+  background: linear-gradient(90deg, rgba(16, 21, 38, 0.28), transparent 45%);
 }
 .topbar {
   position: relative;
@@ -740,5 +736,95 @@ button {
   *::after {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+.game-launch {
+  display: grid;
+  align-items: center;
+  padding: 3rem 7vw;
+}
+.launch-menu {
+  position: relative;
+  margin-left: auto;
+  width: min(44vw, 640px);
+  display: grid;
+  justify-items: center;
+  gap: clamp(24px, 5vh, 54px);
+}
+.launch-menu .brand strong {
+  font-size: clamp(42px, 6.5vw, 100px);
+  color: white;
+  text-shadow:
+    3px 4px #45103e,
+    0 0 14px #fe4bcb;
+}
+.launch-actions,
+.launch-form {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 360px);
+}
+.launch-menu .button {
+  border: 2px solid #2a102d;
+  border-radius: 999px;
+  font-size: 24px;
+  box-shadow: 0 4px 0 #260f33;
+}
+.launch-menu .primary {
+  background: linear-gradient(#ff379a, #c90866);
+}
+.launch-menu .guest {
+  background: #241234;
+}
+.launch-form,
+.launch-progress {
+  background: #180f2eef;
+  border-radius: 18px;
+  padding: 20px;
+}
+.launch-form label {
+  display: grid;
+  gap: 5px;
+}
+.launch-form input {
+  border-radius: 8px;
+  padding: 9px;
+  border: 1px solid #997ba8;
+}
+.launch-form div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.launch-progress {
+  position: absolute;
+  bottom: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(84vw, 540px);
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+.launch-progress progress {
+  width: 100%;
+  accent-color: #ff3398;
+}
+@media (max-width: 700px) {
+  .game-launch {
+    align-items: end;
+    padding: 3rem 6vw;
+  }
+  .launch-menu {
+    width: 100%;
+    padding: 18px;
+    background: #1d1136d9;
+    border-radius: 18px;
+  }
+  .game-launch:has(.launch-progress) {
+    padding-bottom: 9rem;
+  }
+  .game-launch .launch-background {
+    object-position: 28% center;
   }
 }

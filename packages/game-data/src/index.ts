@@ -2,6 +2,7 @@ export type Miraculor = {
   id: string
   name: string
   codename: string
+  artwork: { model: string; portrait: string }
   description: string
   role: 'Vanguard' | 'Striker' | 'Controller'
   health: number
@@ -17,6 +18,10 @@ export const miraculors: Miraculor[] = [
     id: 'nova',
     name: 'Amara Vale',
     codename: 'Nova Vow',
+    artwork: {
+      model: '/assets/characters/nova.glb',
+      portrait: '/assets/characters/nova.png',
+    },
     description:
       'A mobile vanguard who bends comet-light into protective arcs.',
     role: 'Vanguard',
@@ -32,6 +37,10 @@ export const miraculors: Miraculor[] = [
     id: 'flux',
     name: 'Ren Sato',
     codename: 'Flux Runner',
+    artwork: {
+      model: '/assets/characters/flux.glb',
+      portrait: '/assets/characters/flux.png',
+    },
     description:
       'A precise striker who redirects momentum through an energy staff.',
     role: 'Striker',

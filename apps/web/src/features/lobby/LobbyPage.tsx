@@ -15,12 +15,15 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { gameModes, maps, miraculors } from '@miraculors/game-data'
 import { useGameStore } from '../../stores/game-store'
+import { HeroModel } from '../../components/HeroModel'
+import './lobby.css'
 
 export function LobbyPage() {
   const navigate = useNavigate()
   const state = useGameStore()
   const [mapOpen, setMapOpen] = useState(false)
   const [modeOpen, setModeOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const hero =
     miraculors.find((item) => item.id === state.characterId) ?? miraculors[0]
   const map = maps.find((item) => item.id === state.mapId) ?? maps[0]
@@ -47,7 +50,9 @@ export function LobbyPage() {
       <div className="lobby-wash" />
       <header className="topbar">
         <button className="profile" onClick={() => navigate('/miraculors')}>
-          <span className="avatar">NV</span>
+          <span className="avatar">
+            <img src={hero.artwork.portrait} alt="" />
+          </span>
           <span>
             <strong>RooftopRookie</strong>
             <small>LEVEL 01 · GUEST</small>
@@ -71,7 +76,11 @@ export function LobbyPage() {
         >
           <Settings />
         </button>
-        <button className="square" aria-label="Menu">
+        <button
+          className="square"
+          aria-label="Menu"
+          onClick={() => setMenuOpen(true)}
+        >
           <Menu />
         </button>
       </header>
@@ -85,14 +94,24 @@ export function LobbyPage() {
           <span>MIRACULORS</span>
         </button>
       </nav>
-      <section className="hero-meta">
-        <p>SELECTED MIRACULOR</p>
-        <h1>{hero.codename}</h1>
-        <div>
-          <span>{hero.role}</span>
-          <span>RANK 01</span>
-        </div>
-        <button onClick={() => navigate('/miraculors')}>CHANGE HERO</button>
+      <section className="hero-stage" aria-label="Select your Miraculor">
+        {miraculors.map((item) => (
+          <button
+            key={item.id}
+            className="fighter"
+            style={{ '--accent': item.color } as React.CSSProperties}
+            aria-label={`Select ${item.codename}`}
+            aria-pressed={hero.id === item.id}
+            onClick={() => state.setCharacter(item.id)}
+          >
+            <span className="nameplate">
+              <b>{item.codename}</b>
+              <small>{item.role}</small>
+            </span>
+            <span className="platform" />
+            <HeroModel hero={item} />
+          </button>
+        ))}
       </section>
       <section className="bottom-dock">
         <div className="map-card">
@@ -100,7 +119,7 @@ export function LobbyPage() {
             <ChevronLeft />
           </button>
           <button className="map-main" onClick={() => setMapOpen(true)}>
-            <span className="map-thumb" style={{ background: map.color }} />
+            <span className="map-thumb" style={{ borderColor: map.color }} />
             <span>
               <small>MAP SELECT</small>
               <strong>{map.name}</strong>
@@ -146,6 +165,16 @@ export function LobbyPage() {
           )}
         </div>
       </section>
+      {menuOpen && (
+        <Modal title="Lobby menu" close={() => setMenuOpen(false)}>
+          <button className="choice" onClick={() => navigate('/miraculors')}>
+            Choose Miraculor
+          </button>
+          <button className="choice" onClick={() => navigate('/settings')}>
+            Settings
+          </button>
+        </Modal>
+      )}
       {mapOpen && (
         <Modal title="Choose a battlefield" close={() => setMapOpen(false)}>
           {maps.map((item) => (
